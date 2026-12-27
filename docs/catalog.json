@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:26:25Z",
+  "updatedAt": "2026-12-27T12:44:04Z",
   "products": [
     {
       "id": "poluhovamaria-tech-testMacro",
@@ -1556,6 +1556,298 @@
       "video": null,
       "instructions": "## Установка\n1. Скачайте файл `XlsxToTeklaRTF_Tekla2020.exe` из раздела версий.\n2. Положите его в любую папку и запустите. Установка не нужна.\n\n**Важно:** перед запуском откройте Tekla Structures 2020 и модель. Без открытой модели программа не подключится к Tekla.\n\n## Использование\n### Шаг 1. Выберите файлы\nУкажите файл `.xlsx` с таблицей и папку, куда сохранить RTF-файлы.\n\n### Шаг 2. Настройте таблицу\n- Высота шрифта — размер текста в таблице на чертеже.\n- Число строк заголовка — сколько верхних строк повторять на каждом листе.\n\n### Шаг 3. Выберите форматы листа\nОтметьте нужные форматы (A3, A2, A1, A0) и для каждого выберите шаблон чертежа Tekla.\n\n### Шаг 4. Настройте нумерацию листов\nЗадайте UDA для номера листа и стартовый номер.\n\n### Шаг 5. Запустите\nНажмите **Выполнить**. В выбранной папке появятся RTF-файлы. Если таблица не влезла на один лист, программа создаст несколько файлов.\n\n*Совет:* для светлого оформления окна включите переключатель «Светлая тема».",
       "versions": []
+    },
+    {
+      "id": "tpksteel-bolt-diameter-picker",
+      "name": "BoltDiameterPicker",
+      "type": "macro",
+      "description": "Быстрая смена диаметра выделенных болтовых групп. Рядом с курсором появляется список диаметров,\nпри наведении на строку диаметр сразу меняется в модели.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/bolt-diameter-picker",
+      "image": null,
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте файл `BoltDiameterPicker.cs` из раздела версий.\n2. Положите его в папку макросов Tekla: `...\\Environments\\<среда>\\macros\\modeling\\`.\n\n## Использование\n### Шаг 1. Выделите болты\nВ модели выделите одну или несколько болтовых групп.\n\n### Шаг 2. Запустите макрос\nЗапустите `BoltDiameterPicker` из списка макросов. Рядом с курсором появится список диаметров (M12, M16 и т. д.).\nСписок берётся из каталога болтов для стандарта первой выделенной группы. Если каталог прочитать не удалось, показывается набор M12–M48.\n\n### Шаг 3. Выберите диаметр\n- Наведите курсор на строку: диаметр всех выделенных болтовых групп сразу меняется в модели.\n- Щёлкните мышью, чтобы оставить выбранный диаметр.\n- Нажмите `Esc`, чтобы отменить выбор.\n\n**Важно:** при отмене всем выделенным группам возвращается диаметр первой из них. Если у выделенных групп были разные диаметры, они выровняются.",
+      "versions": [
+        {
+          "version": "v2026.10.8.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Первая публикация.",
+          "assets": [
+            {
+              "name": "BoltDiameterPicker.cs",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-bolt-diameter-picker-v2026.10.8.1/BoltDiameterPicker.cs",
+              "size": 8897
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-change-point-beam",
+      "name": "ChangePointBeam",
+      "type": "macro",
+      "description": "Переносит опорные точки (начало и конец) выделенных уголков и швеллеров на обушок и на внешнюю грань стенки. Тело детали остаётся на месте.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/change-point-beam",
+      "image": null,
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте файл `ChangePointBeam.cs` из раздела версий.\n2. Положите его в папку макросов Tekla, например `...\\Environments\\common\\macros\\modeling\\`.\n\n## Использование\n### Шаг 1. Выделите детали\nВ Tekla Structures выделите уголки и швеллеры. Другие объекты макрос не трогает и называет в отчёте.\n\n### Шаг 2. Запустите макрос\nОткройте список макросов (Ctrl+F, поиск по имени) и запустите `ChangePointBeam`.\n\n### Шаг 3. Прочитайте отчёт\nВ окне с итогом указано, сколько деталей сдвинуто, сколько уже стояло и какие пропущены.\n\n### Шаг 4. Сохраните модель\nCtrl+Z в Tekla отменяет перенос.\n\n## Что делает макрос\n- Уголок: опорные точки на обушок (угол, где сходятся полки).\n- Швеллер: опорные точки на внешнюю грань стенки, по середине высоты стенки.\n\n## Ограничения\n- Нужен одинаковый профиль на обоих концах. Деталь с подрезкой или косым срезом на одном конце макрос пропускает.\n- Заблокированную деталь (UDA `OBJECT_LOCKED`) Tekla не даёт изменить.\n- Макрос проверен в Tekla 2020.",
+      "versions": [
+        {
+          "version": "v2026.11.20.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Первая версия макроса для Tekla 2020: перенос опорных точек уголков на обушок и швеллеров на внешнюю грань стенки.",
+          "assets": [
+            {
+              "name": "ChangePointBeam.cs",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-change-point-beam-v2026.11.20.1/ChangePointBeam.cs",
+              "size": 16833
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-check-weld-cylinders",
+      "name": "Check_Weld_Cylinders",
+      "type": "macro",
+      "description": "Проверка сварных швов выбранных сборок. Вокруг каждого шва рисуется полупрозрачный цилиндр: заводские и монтажные швы разного цвета, поэтому пропущенные и лишние швы видно сразу. В модель макрос ничего не записывает.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/check-weld-cylinders",
+      "image": null,
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте файл `Check_Weld_Cylinders.cs` из раздела версий.\n2. Положите его в папку макросов Tekla: `...\\Environments\\<среда>\\macros\\modeling\\`.\n\n## Использование\n### Шаг 1. Выделите сварные швы\nВ модели выделите сборку, деталь сборки или отдельные сварные швы. Деталь во вложенной сборке макрос поднимает до верхней сборки и собирает швы по всем вложенным сборкам.\n\n### Шаг 2. Запустите макрос\nЗапустите `Check_Weld_Cylinders` (Tools → Macros). Откроется окно настроек. Оно остаётся поверх Tekla, пока вы выбираете сборки.\n\n### Шаг 3. Нажмите «Показать»\nВокруг каждого шва появится цилиндр. Строка состояния показывает число сборок, швов и нарисованных цилиндров, а также время работы. Если у шва нет геометрии, его ID выводится в строке состояния.\n\n### Шаг 4. Уберите цилиндры\nНажмите «Очистить» или `Ctrl+U` в окне макроса. Макрос перерисует открытые виды.\n\n## Настройки\n- Цвет заводских швов — по умолчанию фиолетовый, монтажных — по умолчанию голубой.\n- Прозрачность — от 0 до 90 %, по умолчанию 50.\n- Радиус цилиндра — от 1 до 1000 мм, по умолчанию 30.\n- Какие швы показывать: заводские, монтажные.\n\nНастройки сохраняются между запусками в файле `%APPDATA%\\Tekla_Check_Weld_Cylinders.ini`.\n\n## Ограничения\n**Важно:** макрос использует внутренний API `Tekla.Structures.ModelInternal` (`GraphicsRenderer`). Он не документирован и может измениться в других версиях Tekla.\n\nВ Tekla 2020 макрос рисует цилиндры сетками через `GraphicsDrawer` и пишет в строке состояния «медленный режим». В остальных версиях все цилиндры рисуются одним вызовом.\n\n*Совет:* макрос проверен в Tekla 2020 (SP13) и 2021. В других версиях он не проверялся.",
+      "versions": [
+        {
+          "version": "v2026.11.3.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Первая публикация в каталоге TPK.",
+          "assets": [
+            {
+              "name": "Check_Weld_Cylinders.cs",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-check-weld-cylinders-v2026.11.3.1/Check_Weld_Cylinders.cs",
+              "size": 43962
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-find-curve-part",
+      "name": "FIND_CURVE_PART",
+      "type": "macro",
+      "description": "Оставляет в текущем выделении только гнутые детали: гнутые пластины (BentPlate)\nи полибалки PL с дугой или радиусом в контуре. Если выделены сборки, проверяет детали внутри.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/find-curve-part",
+      "image": null,
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте файл `FIND_CURVE_PART.cs` из раздела версий.\n2. Положите его в папку макросов Tekla: `...\\Environments\\<среда>\\macros\\modeling\\`.\n\n## Использование\n### Шаг 1. Выделите объекты\nВ модели выделите детали или сборки, среди которых нужно найти гнутые.\n\n### Шаг 2. Запустите макрос\nЗапустите `FIND_CURVE_PART` из списка макросов (Tools → Macros).\n\n### Шаг 3. Проверьте результат\nВ выделении останутся только гнутые детали. Окно с итогом покажет, сколько объектов проверено и сколько оставлено.\n\n## Настройки\nВ начале файла `.cs` есть две настройки:\n- `MIN_RADIUS` — минимальный радиус в мм. Дуги с меньшим радиусом считаются технологической фаской, а не гибом.\n- `CHECK_ASSEMBLIES` — если `true`, для выделенных сборок проверяются детали внутри, и сборка остаётся целиком.\n\n**Важно:** если гнутых деталей нет, выделение будет очищено.",
+      "versions": [
+        {
+          "version": "v2026.10.7.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Первая публикация.",
+          "assets": [
+            {
+              "name": "FIND_CURVE_PART.cs",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-find-curve-part-v2026.10.7.1/FIND_CURVE_PART.cs",
+              "size": 10696
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-issue-drawings",
+      "name": "Issue_Drawings",
+      "type": "app",
+      "description": "Подготавливает комплект чертежей КМД к выпуску",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/issue-drawings",
+      "image": "https://raw.githubusercontent.com/axcodesign/TPK_warehouse/main/docs/images/tpksteel-issue-drawings.png",
+      "video": null,
+      "instructions": "## Установка\n1. Скачать `Issue_Drawings.exe` (под Tekla 2020) или `Issue_Drawings2024.exe`\n   (под Tekla 2024) из раздела версий.\n2. Положить рядом `PdfSharp-gdi.dll` и `PdfSharp.Charting-gdi.dll` из того же\n   релиза — без них не заработает склейка PDF.\n\n## Использование\n1. Открыть Tekla Structures с моделью.\n2. Выделить в модели объекты сборками.\n3. В диспетчере документов выделить чертежи сборок (A) и чертежи деталей (W).\n4. Запустить exe → вкладка «Проверка готовности» → «Выполнить проверку».",
+      "versions": [
+        {
+          "version": "v2026.12.27.2",
+          "releaseDate": "2026-12-27",
+          "notes": "## What's Changed\n* Облачная сборка by @WisnakeX in https://github.com/tpksteel/issue-drawings/pull/1\n\n## New Contributors\n* @WisnakeX made their first contribution in https://github.com/tpksteel/issue-drawings/pull/1\n\n**Full Changelog**: https://github.com/tpksteel/issue-drawings/commits/v2026.12.27.2",
+          "assets": [
+            {
+              "name": "Issue_Drawings_Tekla2020-2026.12.27.2.zip",
+              "tekla_version": "2020",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-issue-drawings-v2026.12.27.2/Issue_Drawings_Tekla2020-2026.12.27.2.zip",
+              "size": 494828
+            },
+            {
+              "name": "Issue_Drawings_Tekla2024-2026.12.27.2.zip",
+              "tekla_version": "2024",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-issue-drawings-v2026.12.27.2/Issue_Drawings_Tekla2024-2026.12.27.2.zip",
+              "size": 501583
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-open-close-drw",
+      "name": "OpenClose_DRW",
+      "type": "macro",
+      "description": "Открывает и закрывает с сохранением все чертежи, выделенные в Диспетчере чертежей.\nРаботает пакетно, без диалогов сохранения.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/open-close-drw",
+      "image": null,
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте файл `OpenClose_DRW.cs` из раздела версий.\n2. Положите его в папку чертёжных макросов Tekla: `...\\Environments\\<среда>\\macros\\drawings\\`.\n\n## Использование\n### Шаг 1. Выделите чертежи\nВ Диспетчере чертежей выделите чертежи, которые нужно обработать.\n\n### Шаг 2. Запустите макрос\nЗапустите `OpenClose_DRW` из списка макросов. Каждый чертёж будет открыт и закрыт с сохранением.\n\n### Шаг 3. Проверьте итог\nВ конце появится сообщение с числом обработанных чертежей.\n\n**Важно:** если в Диспетчере чертежей ничего не выделено, макрос покажет предупреждение и ничего не сделает.",
+      "versions": [
+        {
+          "version": "v2026.10.7.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Первая публикация.",
+          "assets": [
+            {
+              "name": "OpenClose_DRW.cs",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-open-close-drw-v2026.10.7.1/OpenClose_DRW.cs",
+              "size": 2561
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-review-checker",
+      "name": "ReviewChecker",
+      "type": "app",
+      "description": "Приложение для Tekla Structures 2020: проверяет узлы выделенных балок из квадратных, прямоугольных и круглых труб\nпо таблице узлов листа 13 КМ проекта заказчика. Проверяется каждая деталь узла и каждая болтовая группа отдельно.\nМодель только читается, ничего не меняется.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/review-checker",
+      "image": "https://raw.githubusercontent.com/axcodesign/TPK_warehouse/main/docs/images/tpksteel-review-checker.png",
+      "video": null,
+      "instructions": "## Установка\n1. Скачать из раздела версий архив `ReviewChecker_Tekla2020.zip`.\n2. Распаковать его в любую папку. В архиве лежат `ReviewChecker2020.exe`, `ReviewChecker2020.exe.config` и таблица `Узлы_лист13.xlsx`.\n3. Оставить таблицу рядом с `.exe`: программа ищет её в своей папке и в папках выше.\n\n## Использование\n### Шаг 1. Запустите Tekla и откройте модель\nНужна Tekla Structures 2020. Верхняя строка окна ReviewChecker показывает связь с Tekla: зелёная — подключено, красная — Tekla не запущена или запущена другая версия.\n\n### Шаг 2. Выделите балки\nВ Tekla выделите балки из труб, узлы которых нужно проверить.\n\n### Шаг 3. Нажмите «Старт»\nПолоса показывает процент и «обработано N из M балок». Кнопка «Стоп» останавливает проверку после текущей балки.\n\n### Шаг 4. Посмотрите результат\n- Верхний список — балки. У балки без ошибок зелёная галочка. Строка с ошибкой красная.\n- Щелчок по балке показывает в нижнем списке все объекты её узлов и выделяет балку в модели.\n- Нижний список — детали узла: роль, ID, размер в модели, значение по таблице и результат. Щелчок по объекту выделяет его в модели.\n\n**Важно:** щелчок по строке заменяет текущее выделение в Tekla.\n\n## Значки\n- ✓ зелёный — совпадает с таблицей.\n- ✗ красный — параметр не совпал, в строке написано, что в модели и что нужно.\n- ! оранжевый — узел не похож на узел листа 13, не проверялся, посмотрите вручную.\n- — серый — не проверяется: заглушка, профиля нет в таблице, на балке нет узлов.\n\n*Совет:* таблицу `Узлы_лист13.xlsx` можно править в Excel между проверками. Она читается заново при каждом нажатии «Старт». Названия колонок менять нельзя.",
+      "versions": [
+        {
+          "version": "v2026.12.27.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Для Tekla Structures 2020. Распакуйте архив в любую папку и запустите программу.\nВнутри: программа, таблица Узлы_лист13.xlsx и файл «Как запустить.txt».\nСобрано на компьютере с Tekla 2020 из этой версии кода.",
+          "assets": [
+            {
+              "name": "ReviewChecker_Tekla2020-2026.12.27.1.zip",
+              "tekla_version": "2020",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-review-checker-v2026.12.27.1/ReviewChecker_Tekla2020-2026.12.27.1.zip",
+              "size": 45861
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-review-checker-2",
+      "name": "ReviewChecker2",
+      "type": "app",
+      "description": "Проверяет узлы крепления выделенных в Tekla элементов (связи Сг1, балки Б1, Б2, Б3, Б4, Б7, труба П1) по таблице узлов КМ9.\nСверяет каждую деталь узла и каждую болтовую группу, показывает расхождения и выгружает отчёт в Excel. Модель только читается.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/review-checker-2",
+      "image": "https://raw.githubusercontent.com/axcodesign/TPK_warehouse/main/docs/images/tpksteel-review-checker-2.png",
+      "video": null,
+      "instructions": "## Установка\n1. Скачать архив для своей версии Tekla из раздела версий.\n2. Распаковать в любую папку. Файлы держать вместе: программа ищет таблицу `Узлы_лист10.xlsx` рядом с exe.\n\n## Использование\n1. Открыть модель в Tekla Structures 2020 и запустить `ReviewChecker2_2020.exe`.\n2. Выделить в модели элементы Сг1, Б1, Б2, Б3, Б4, Б7, П1 и нажать **Старт**.\n3. Зелёная галочка — узлы совпали с таблицей. Красная строка — есть ошибка. Жёлтая строка с «!» — узел у торца не найден, проверить вручную.\n4. Щелчок по элементу показывает справа деталь и параметр, который не совпал, и выделяет объект в модели.\n5. **Выгрузить отчёт** сохраняет результат в `.xlsx`, **Загрузить отчёт** показывает такой файл на другом компьютере (объекты ищутся по GUID).",
+      "versions": [
+        {
+          "version": "v2026.12.27.1",
+          "releaseDate": "2026-12-27",
+          "notes": "Для Tekla Structures 2020. Распакуйте архив в любую папку и запустите программу.\nВнутри: программа, таблица Узлы_лист10.xlsx и файл «Как запустить.txt».\nСобрано на компьютере с Tekla 2020 из этой версии кода.",
+          "assets": [
+            {
+              "name": "ReviewChecker2_Tekla2020-2026.12.27.1.zip",
+              "tekla_version": "2020",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-review-checker-2-v2026.12.27.1/ReviewChecker2_Tekla2020-2026.12.27.1.zip",
+              "size": 101856
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-rotate-hook",
+      "name": "RotateHook",
+      "type": "app",
+      "description": "Поворачивает свободный конец крюка (полибалка из 4 точек) в Tekla Structures.\nЗадаёшь два угла, и точка P3 вращается вокруг P2, длина последнего сегмента не меняется.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/rotate-hook",
+      "image": "https://raw.githubusercontent.com/axcodesign/TPK_warehouse/main/docs/images/tpksteel-rotate-hook.png",
+      "video": null,
+      "instructions": "## Установка\n1. Выберите версию Tekla (2020 или 2024) и скачайте архив из раздела версий.\n2. Распакуйте архив в любую папку. Установка не нужна.\n\n## Использование\n### Шаг 1. Выделите крюк\nОткройте модель в Tekla и выделите один или несколько крюков (`PolyBeam` ровно из 4 точек).\n\n### Шаг 2. Запустите программу\nЗапустите `RotateHook<версия>.exe` при открытой Tekla нужной версии.\n\n### Шаг 3. Введите углы\n- Горизонтальная плоскость — поворот P3 вокруг оси P1-P2, в градусах.\n- Вертикальная плоскость — наклон P3 из плоскости 0-1-2, в градусах.\n\nУглы — приращение от текущего положения, 0 значит «не менять». Можно `+` и `-`, запятую или точку.\n\n### Шаг 4. Нажмите кнопку\nНажмите **Повернуть выбранные крюки**. В журнале окна видны углы до и после.\n\n**Важно:** exe работает только со своей версией Tekla. Заблокированные объекты и объекты не из 4 точек пропускаются.\n*Совет:* окно можно не закрывать — выберите другой крюк и нажмите кнопку снова.",
+      "versions": [
+        {
+          "version": "v2026.12.27.3",
+          "releaseDate": "2026-12-27",
+          "notes": "## What's Changed\n* Облачная сборка by @WisnakeX in https://github.com/tpksteel/rotate-hook/pull/1\n\n## New Contributors\n* @WisnakeX made their first contribution in https://github.com/tpksteel/rotate-hook/pull/1\n\n**Full Changelog**: https://github.com/tpksteel/rotate-hook/commits/v2026.12.27.3",
+          "assets": [
+            {
+              "name": "RotateHook_Tekla2020-2026.12.27.3.zip",
+              "tekla_version": "2020",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-rotate-hook-v2026.12.27.3/RotateHook_Tekla2020-2026.12.27.3.zip",
+              "size": 10654
+            },
+            {
+              "name": "RotateHook_Tekla2024-2026.12.27.3.zip",
+              "tekla_version": "2024",
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-rotate-hook-v2026.12.27.3/RotateHook_Tekla2024-2026.12.27.3.zip",
+              "size": 11084
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tpksteel-screenshot-engineers",
+      "name": "Screenshot Engineers",
+      "type": "other",
+      "description": "Скриншотер в стиле Lightshot с инструментами для инженеров: стрелки, размерные линии, выноски, метки разрезов и уровней, фигуры, текст. Живёт в трее, вызывается по Ctrl+Print Screen. Работает без установки .NET и не зависит от версии Tekla.",
+      "sourceAccount": "https://github.com/tpksteel",
+      "displayName": "Куликов Даниил",
+      "slackUserId": "U05BAV31Y6T",
+      "sourceRepo": "https://github.com/tpksteel/screenshot-engineers",
+      "image": "https://raw.githubusercontent.com/axcodesign/TPK_warehouse/main/docs/images/tpksteel-screenshot-engineers.png",
+      "video": null,
+      "instructions": "## Установка\n1. Скачайте `ScreenshotEngeneers.exe` из раздела версий.\n2. Положите файл в **локальную** папку, например `%LocalAppData%\\ScreenshotEngeneers\\`. Не запускайте его из OneDrive: автозапуск может ссылаться на ещё не скачанный файл.\n3. Запустите файл один раз — приложение появится в системном трее и пропишется в автозагрузку.\n\n**Важно:** антивирус (например, Kaspersky) может ложно сработать на скриншотер без цифровой подписи. Добавьте файл в исключения антивируса.\n\n## Использование\n### Шаг 1. Сделайте снимок\nНажмите **Ctrl+Print Screen**. Экран замрёт. Зажмите левую кнопку мыши и протяните рамку выделения. Края рамки можно менять после выделения.\n\n### Шаг 2. Поставьте пометки\nВ плавающем тулбаре выберите инструмент и рисуйте прямо на снимке:\n- Стрелка и двойная стрелка — «клик — начало, клик — конец».\n- Размер — 3 клика: начало, конец, отступ размерной линии. Режим «С меткой» добавляет текст.\n- Разрез, Уровень, Выноска — метки с текстом.\n- Прямоугольник, Овал, Карандаш, Текст — свободная разметка.\n- Выбор — правка уже поставленных пометок.\n\n*Совет:* колесо мыши меняет толщину линий и размер шрифта, `Shift` рисует строго по горизонтали или вертикали.\n\n### Шаг 3. Скопируйте или сохраните\n- `Enter` или `Ctrl+C` — скопировать результат в буфер обмена.\n- `Ctrl+S` — сохранить в файл PNG, JPG или BMP.\n- `Ctrl+Z` — отменить последнюю пометку.\n- `Esc` — закрыть без сохранения.\n\n## Настройки\nВ меню значка в трее можно сменить клавишу запуска (Ctrl+Print Screen или Ctrl+F12), отключить автозапуск и выйти из приложения.",
+      "versions": [
+        {
+          "version": "v2026.12.27.2",
+          "releaseDate": "2026-12-27",
+          "notes": "## What's Changed\n* Облачная сборка by @WisnakeX in https://github.com/tpksteel/screenshot-engineers/pull/1\n\n## New Contributors\n* @WisnakeX made their first contribution in https://github.com/tpksteel/screenshot-engineers/pull/1\n\n**Full Changelog**: https://github.com/tpksteel/screenshot-engineers/commits/v2026.12.27.2",
+          "assets": [
+            {
+              "name": "ScreenshotEngeneers-2026.12.27.2.exe",
+              "tekla_version": null,
+              "downloadUrl": "https://github.com/axcodesign/TPK_warehouse/releases/download/tpksteel-screenshot-engineers-v2026.12.27.2/ScreenshotEngeneers-2026.12.27.2.exe",
+              "size": 51707264
+            }
+          ]
+        }
+      ]
     }
   ]
 }
